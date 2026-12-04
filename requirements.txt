@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.3
+torch>=2.1
+transformers>=4.40
+open_clip_torch>=2.24
+sentencepiece
+pillow>=10.0
+redivis

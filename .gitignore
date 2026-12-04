@@ -1,0 +1,17 @@
+# data and derived per-image files (Stanford AIMI terms: no redistribution)
+data/
+*.jpg
+*.jpeg
+*.png
+*.npz
+results_kaggle/emb/
+results_kaggle/scores_*.csv.gz
+results_kaggle/manifest_*.csv
+*.zip
+# secrets
+.env
+*token*
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
