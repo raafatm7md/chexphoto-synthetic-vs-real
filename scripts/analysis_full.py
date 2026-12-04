@@ -224,15 +224,23 @@ def lomo(d, feats):
     return pred
 
 
-def score(d, preds):
+def score(d, preds, n_boot=2000):
+    """MAE with 95% bootstrap CI over model-pathology pairs, and the CI of its difference from the uncorrected
+    (photographic) estimate. Pairs are resampled with replacement; leave-one-model-out predictions are fixed."""
     rows = []
     y = d["drop_real"].values
     base = np.abs(y - preds["constant (mean of other models)"])
+    unc = np.abs(y - preds["uncorrected synthetic (photographic)"])
+    idx = np.random.default_rng(P.SEED).integers(0, len(y), size=(n_boot, len(y)))
     for name, p in preds.items():
         e = np.abs(y - p)
         rho = spearmanr(y, p)[0] if np.std(p) > 0 else np.nan
         pw = wilcoxon(e, base).pvalue if name != "constant (mean of other models)" else np.nan
-        rows.append({"predictor": name, "MAE": e.mean(), "median_AE": np.median(e), "bias": (p - y).mean(),
+        mae_b, diff_b = e[idx].mean(1), (e - unc)[idx].mean(1)
+        rows.append({"predictor": name, "MAE": e.mean(), "MAE_lo": np.percentile(mae_b, 2.5),
+                     "MAE_hi": np.percentile(mae_b, 97.5), "diff_vs_uncorrected": (e - unc).mean(),
+                     "diff_lo": np.percentile(diff_b, 2.5), "diff_hi": np.percentile(diff_b, 97.5),
+                     "median_AE": np.median(e), "bias": (p - y).mean(),
                      "spearman_pred_vs_real": rho, "p_vs_constant": pw})
     return pd.DataFrame(rows)
 

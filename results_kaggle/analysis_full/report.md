@@ -128,36 +128,36 @@ Target: real AUROC drop of each model-pathology pair. Leave-one-model-out: the p
 
 ### rq4_lomo_valid_oneplus
 
-| set           |   pairs | predictor                            |   MAE |   median_AE |   bias |   spearman_pred_vs_real |   p_vs_constant |
-|:--------------|--------:|:-------------------------------------|------:|------------:|-------:|------------------------:|----------------:|
-| valid_oneplus |      35 | uncorrected synthetic (photographic) | 0.036 |       0.021 | -0.03  |                   0.075 |           0.704 |
-| valid_oneplus |      35 | uncorrected synthetic (digital)      | 0.036 |       0.025 | -0.031 |                   0.469 |           0.368 |
-| valid_oneplus |      35 | constant (mean of other models)      | 0.032 |       0.024 | -0     |                  -0.744 |         nan     |
-| valid_oneplus |      35 | linear on synthetic drops            | 0.036 |       0.024 | -0.001 |                  -0.523 |           0.016 |
-| valid_oneplus |      35 | linear on label-free instability     | 0.038 |       0.03  |  0.006 |                  -0.387 |           0.377 |
-| valid_oneplus |      35 | ridge, all features                  | 0.037 |       0.028 |  0.004 |                  -0.596 |           0.073 |
+| set           |   pairs | predictor                            |   MAE |   MAE_lo |   MAE_hi |   diff_vs_uncorrected |   diff_lo |   diff_hi |   median_AE |   bias |   spearman_pred_vs_real |   p_vs_constant |
+|:--------------|--------:|:-------------------------------------|------:|---------:|---------:|----------------------:|----------:|----------:|------------:|-------:|------------------------:|----------------:|
+| valid_oneplus |      35 | uncorrected synthetic (photographic) | 0.036 |    0.025 |    0.049 |                 0     |     0     |     0     |       0.021 | -0.03  |                   0.075 |           0.704 |
+| valid_oneplus |      35 | uncorrected synthetic (digital)      | 0.036 |    0.025 |    0.047 |                -0     |    -0.007 |     0.006 |       0.025 | -0.031 |                   0.469 |           0.368 |
+| valid_oneplus |      35 | constant (mean of other models)      | 0.032 |    0.024 |    0.041 |                -0.004 |    -0.014 |     0.005 |       0.024 | -0     |                  -0.744 |         nan     |
+| valid_oneplus |      35 | linear on synthetic drops            | 0.036 |    0.027 |    0.047 |                 0     |    -0.01  |     0.012 |       0.024 | -0.001 |                  -0.523 |           0.016 |
+| valid_oneplus |      35 | linear on label-free instability     | 0.038 |    0.028 |    0.048 |                 0.002 |    -0.009 |     0.013 |       0.03  |  0.006 |                  -0.387 |           0.377 |
+| valid_oneplus |      35 | ridge, all features                  | 0.037 |    0.028 |    0.048 |                 0.001 |    -0.01  |     0.012 |       0.028 |  0.004 |                  -0.596 |           0.073 |
 
 ### rq4_lomo_train_nokia
 
-| set         |   pairs | predictor                            |   MAE |   median_AE |   bias |   spearman_pred_vs_real |   p_vs_constant |
-|:------------|--------:|:-------------------------------------|------:|------------:|-------:|------------------------:|----------------:|
-| train_nokia |      34 | uncorrected synthetic (photographic) | 0.045 |       0.039 | -0.045 |                   0.306 |           0     |
-| train_nokia |      34 | uncorrected synthetic (digital)      | 0.045 |       0.04  | -0.045 |                   0.648 |           0     |
-| train_nokia |      34 | constant (mean of other models)      | 0.018 |       0.014 |  0     |                  -0.313 |         nan     |
-| train_nokia |      34 | linear on synthetic drops            | 0.017 |       0.017 |  0     |                   0.3   |           0.203 |
-| train_nokia |      34 | linear on label-free instability     | 0.02  |       0.018 |  0.001 |                  -0.323 |           0.427 |
-| train_nokia |      34 | ridge, all features                  | 0.018 |       0.015 |  0     |                   0.263 |           0.736 |
+| set         |   pairs | predictor                            |   MAE |   MAE_lo |   MAE_hi |   diff_vs_uncorrected |   diff_lo |   diff_hi |   median_AE |   bias |   spearman_pred_vs_real |   p_vs_constant |
+|:------------|--------:|:-------------------------------------|------:|---------:|---------:|----------------------:|----------:|----------:|------------:|-------:|------------------------:|----------------:|
+| train_nokia |      34 | uncorrected synthetic (photographic) | 0.045 |    0.038 |    0.052 |                 0     |     0     |     0     |       0.039 | -0.045 |                   0.306 |           0     |
+| train_nokia |      34 | uncorrected synthetic (digital)      | 0.045 |    0.039 |    0.052 |                 0.001 |    -0.001 |     0.002 |       0.04  | -0.045 |                   0.648 |           0     |
+| train_nokia |      34 | constant (mean of other models)      | 0.018 |    0.013 |    0.022 |                -0.027 |    -0.034 |    -0.021 |       0.014 |  0     |                  -0.313 |         nan     |
+| train_nokia |      34 | linear on synthetic drops            | 0.017 |    0.013 |    0.022 |                -0.027 |    -0.034 |    -0.021 |       0.017 |  0     |                   0.3   |           0.203 |
+| train_nokia |      34 | linear on label-free instability     | 0.02  |    0.015 |    0.024 |                -0.025 |    -0.032 |    -0.018 |       0.018 |  0.001 |                  -0.323 |           0.427 |
+| train_nokia |      34 | ridge, all features                  | 0.018 |    0.013 |    0.023 |                -0.027 |    -0.033 |    -0.021 |       0.015 |  0     |                   0.263 |           0.736 |
 
 ### rq4_lomo_train_iphone
 
-| set          |   pairs | predictor                            |   MAE |   median_AE |   bias |   spearman_pred_vs_real |   p_vs_constant |
-|:-------------|--------:|:-------------------------------------|------:|------------:|-------:|------------------------:|----------------:|
-| train_iphone |      33 | uncorrected synthetic (photographic) | 0.044 |       0.041 | -0.044 |                   0.393 |           0     |
-| train_iphone |      33 | uncorrected synthetic (digital)      | 0.044 |       0.042 | -0.044 |                   0.094 |           0     |
-| train_iphone |      33 | constant (mean of other models)      | 0.019 |       0.015 |  0     |                  -0.562 |         nan     |
-| train_iphone |      33 | linear on synthetic drops            | 0.019 |       0.018 |  0     |                  -0.489 |           0.321 |
-| train_iphone |      33 | linear on label-free instability     | 0.02  |       0.015 |  0.003 |                  -0.221 |           0.805 |
-| train_iphone |      33 | ridge, all features                  | 0.023 |       0.025 | -0.001 |                  -0.003 |           0.426 |
+| set          |   pairs | predictor                            |   MAE |   MAE_lo |   MAE_hi |   diff_vs_uncorrected |   diff_lo |   diff_hi |   median_AE |   bias |   spearman_pred_vs_real |   p_vs_constant |
+|:-------------|--------:|:-------------------------------------|------:|---------:|---------:|----------------------:|----------:|----------:|------------:|-------:|------------------------:|----------------:|
+| train_iphone |      33 | uncorrected synthetic (photographic) | 0.044 |    0.036 |    0.052 |                 0     |     0     |     0     |       0.041 | -0.044 |                   0.393 |           0     |
+| train_iphone |      33 | uncorrected synthetic (digital)      | 0.044 |    0.036 |    0.052 |                 0     |    -0.003 |     0.003 |       0.042 | -0.044 |                   0.094 |           0     |
+| train_iphone |      33 | constant (mean of other models)      | 0.019 |    0.014 |    0.024 |                -0.025 |    -0.033 |    -0.016 |       0.015 |  0     |                  -0.562 |         nan     |
+| train_iphone |      33 | linear on synthetic drops            | 0.019 |    0.014 |    0.025 |                -0.025 |    -0.033 |    -0.016 |       0.018 |  0     |                  -0.489 |           0.321 |
+| train_iphone |      33 | linear on label-free instability     | 0.02  |    0.015 |    0.027 |                -0.023 |    -0.033 |    -0.014 |       0.015 |  0.003 |                  -0.221 |           0.805 |
+| train_iphone |      33 | ridge, all features                  | 0.023 |    0.017 |    0.029 |                -0.021 |    -0.031 |    -0.011 |       0.025 | -0.001 |                  -0.003 |           0.426 |
 
 Cross-phone transfer: fitted on all valid (OnePlus, radiologist labels), applied unchanged to train sets.
 

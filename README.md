@@ -6,7 +6,7 @@ Code and aggregate results for the paper:
 
 The study asks whether synthetic photo-like corruptions predict how chest X-ray foundation models behave on real smartphone photographs of the same radiographs. Using CheXphoto, every radiograph is scored in four matched versions: original, real phone photo, synthetic photographic and synthetic digital.
 
-**Main finding:** real photographs reduce linear-probe AUROC by 0.036–0.047. Synthetic versions reduce it by only 0.002–0.006. The underestimate behaves like a near-constant offset of about 0.04 AUROC.
+**Main finding:** real photographs reduce linear-probe AUROC by 0.036–0.047. Synthetic versions reduce it by only 0.002–0.006. The underestimate behaves like a near-constant offset of about 0.04 AUROC. Training probes on synthetic versions does not close the gap; training on real photographs from one phone does on two others.
 
 ## Repository layout
 
@@ -16,7 +16,9 @@ The study asks whether synthetic photo-like corruptions predict how chest X-ray 
 | `kaggle/build_notebook.py` | Builds the Kaggle notebook from `pipeline.py` |
 | `kaggle/chexphoto_synthetic_vs_real.ipynb` | Notebook run on a Kaggle T4 GPU (resumable, time-budgeted) |
 | `scripts/analysis_full.py` | Follow-up analysis: per-model tables, Holm/BH correction, RQ3 subgroups, RQ4 leave-one-model-out calibration |
-| `results_kaggle/` | Aggregate results only: per model × method × pathology AUROC, drops, bootstrap CIs, correlations, and RQ3/RQ4 tables (`analysis_full/report.md` summarises them) |
+| `scripts/probe_training_source.py` | Retrains the probes on original, synthetic or real-photo versions (from saved embeddings, CPU only) and compares their real-photo drop |
+| `scripts/sensitivity_full.py` | Sensitivity of the findings to the AUROC usability threshold and to the handling of uncertain labels |
+| `results_kaggle/` | Aggregate results only: per model × method × pathology AUROC, drops, bootstrap CIs, correlations, and RQ3/RQ4 tables (`analysis_full/report.md` summarises them); `extra/` holds the training-source and sensitivity results |
 
 ## Models
 
@@ -43,7 +45,11 @@ Per-image scores, embeddings and image manifests are also left out, because they
 ```
 pip install -r requirements.txt
 python -I scripts/analysis_full.py .
+python -I scripts/probe_training_source.py .
+python -I scripts/sensitivity_full.py .
 ```
+
+The last two read the saved embeddings and per-image scores from the Kaggle output (`results_kaggle/emb`, `scores_*.csv.gz`).
 
 ## Citation
 
