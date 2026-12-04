@@ -1,0 +1,13 @@
+{
+  "title": "Code and aggregate results: synthetic corruptions vs smartphone-captured chest X-rays (CheXphoto)",
+  "description": "Code and aggregate results for a matched evaluation of whether synthetic photo-like corruptions predict the robustness of seven frozen chest X-ray foundation-model encoders on real smartphone photographs of the same radiographs (CheXphoto). No images or per-image data are included; the datasets are available from Stanford AIMI under its research use agreement.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Elmenayar, Raafat Mohamed",
+      "affiliation": "Department of Artificial Intelligence, Faculty of Artificial Intelligence and Informatics, Horus University in Egypt"
+    }
+  ],
+  "keywords": ["chest radiography", "foundation models", "distribution shift", "robustness evaluation", "smartphone photographs", "synthetic corruptions", "CheXphoto"]
+}

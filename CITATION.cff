@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Code and aggregate results: synthetic corruptions vs smartphone-captured chest X-rays (CheXphoto)"
+type: software
+license: MIT
+version: 1.0.0
+repository-code: "https://github.com/raafatm7md/chexphoto-synthetic-vs-real"
+authors:
+  - family-names: Elmenayar
+    given-names: Raafat Mohamed
+    affiliation: "Department of Artificial Intelligence, Faculty of Artificial Intelligence and Informatics, Horus University in Egypt"
+keywords:
+  - chest radiography
+  - foundation models
+  - robustness evaluation
+  - CheXphoto
