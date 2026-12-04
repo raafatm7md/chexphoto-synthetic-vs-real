@@ -1,5 +1,7 @@
 # Synthetic corruptions vs smartphone-captured chest X-rays
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24845762.svg)](https://doi.org/10.5281/zenodo.24845762)
+
 Code and aggregate results for the paper:
 
 > R. M. Elmenayar. *Synthetic corruptions underestimate the smartphone-photo robustness gap of chest X-ray foundation models: a matched evaluation on CheXphoto.* (manuscript in preparation)
@@ -53,7 +55,7 @@ The last two read the saved embeddings and per-image scores from the Kaggle outp
 
 ## Citation
 
-If you use this code, please cite the paper (details to be added) and the CheXphoto and CheXpert Plus datasets.
+If you use this code, please cite the paper (details to be added), this software (DOI [10.5281/zenodo.24845762](https://doi.org/10.5281/zenodo.24845762), all versions) and the CheXphoto and CheXpert Plus datasets.
 
 ## License
 
